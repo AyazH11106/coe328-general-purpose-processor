@@ -4,16 +4,23 @@ An 8-bit processor datapath with a microcoded control unit, written in VHDL and 
 
 **Authors:** Ayaz Hasan and Suhail Abdelmola
 
+![Altera DE2 board from the lab, powered on](docs/de2-board.jpg)
+
 ## How it works
 
-```
-A[7..0] --> reg8 --\
-                    ALU --> two hex digits + minus sign
-B[7..0] --> reg8 --/ ^
-                     | OP[15..0], one-hot
-        fsm9 --> dec4x16
-         |
-         +--> state digit, student ID digit
+```mermaid
+flowchart LR
+    A["A (SW7-SW0)"] --> RA["reg8"]
+    B["B (SW15-SW8)"] --> RB["reg8"]
+    RA --> ALU
+    RB --> ALU
+    CLK["clock, data_in"] --> FSM["fsm9"]
+    FSM -->|state| DEC["dec4x16"]
+    DEC -->|"16-bit one-hot opcode"| ALU
+    ALU -->|"result, sign"| R["Result displays (HEX2-HEX0)"]
+    FSM -->|state| ST["State display (HEX4)"]
+    FSM -->|"ID digit"| ID["ID display (HEX5)"]
+    FSM -->|"y / n (part 3)"| P["Parity display (HEX6)"]
 ```
 
 | Block | File | Role |
@@ -52,10 +59,22 @@ Example results are in hex, for A = `2C` and B = `15`.
 
 Results are 8 bits, so the carry out of an addition is dropped. When A < B, A - B is shown in two's complement with the minus sign lit.
 
+## Simulation
+
+**Part 1 ALU**, with A = `39` and B = `85`. `R2` and `R1` are the high and low hex digits of the result. The second operation, A - B, is negative, so `sign` goes high.
+
+![Part 1 ALU simulation stepping through nine opcodes](docs/part1-alu-simulation.png)
+
+**Part 2 full design**, with A = `57` and B = `33`. The outputs are active-low seven-segment codes. Stepping through states 0 to 8 displays `24`, `CD`, `53`, `00`, `2E`, `EA`, `9F`, `5A` and `CC`.
+
+![Part 2 simulation stepping through nine states](docs/part2-simulation.png)
+
 ## Board and tools
 
 - Altera DE2 board, Cyclone II `EP2C35F672C6`
 - Quartus II 13.0 SP1. This is the last Quartus version that supports Cyclone II.
+
+Each part used 169 to 175 logic elements in the original lab builds, under 1% of the FPGA.
 
 ### Controls and displays
 
