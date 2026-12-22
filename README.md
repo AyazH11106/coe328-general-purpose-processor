@@ -2,7 +2,7 @@
 
 An 8-bit processor datapath with a microcoded control unit, written in VHDL and wired together as Quartus schematics for the Altera DE2 board.
 
-**Authors:** Ayaz Hasan and Suhail Abdelmola
+**Authors:** [Ayaz Hasan](https://github.com/AyazH11106) and [Suhail Abdelmola](https://github.com/Suhail-Abdelmola)
 
 ![Altera DE2 board, powered on](docs/de2-board.jpg)
 
