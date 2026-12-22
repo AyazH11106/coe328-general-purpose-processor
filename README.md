@@ -1,10 +1,10 @@
 # Simple General-Purpose Processor (VHDL, Quartus)
 
-An 8-bit processor datapath with a microcoded control unit, written in VHDL and wired together as Quartus schematics for the Altera DE2 board. Built for Lab 6 of COE 328 (Digital Systems) at Toronto Metropolitan University.
+An 8-bit processor datapath with a microcoded control unit, written in VHDL and wired together as Quartus schematics for the Altera DE2 board.
 
 **Authors:** Ayaz Hasan and Suhail Abdelmola
 
-![Altera DE2 board from the lab, powered on](docs/de2-board.jpg)
+![Altera DE2 board, powered on](docs/de2-board.jpg)
 
 ## How it works
 
@@ -26,7 +26,7 @@ flowchart LR
 | Block | File | Role |
 | --- | --- | --- |
 | Input storage | `reg8.vhd` | Two 8-bit latches with active-low reset. Transparent while the clock is high; hold while it is low. |
-| Control FSM | `fsm9.vhd` | Nine-state Moore machine. Advances on each rising clock edge while `data_in` is 1, then wraps from state 8 to 0. Also outputs one student ID digit per state. |
+| Control FSM | `fsm9.vhd` | Nine-state Moore machine. Advances on each rising clock edge while `data_in` is 1, then wraps from state 8 to 0. Also outputs one digit of a nine-digit ID per state. |
 | Decoder | `dec4x16.vhd` | Turns the state into a one-hot 16-bit opcode. Outputs all zeros when disabled. |
 | ALU | `alu_core1.vhd`, `alu_core2.vhd` | Combinational. Selects one of nine operations from the opcode. |
 | Display | `sseghex.vhd` | Hex to seven-segment decoder (active low) with a minus sign output. |
@@ -39,7 +39,7 @@ Each folder is a separate Quartus project.
 | --- | --- | --- |
 | `part1` | `Lab6_problem1.bdf` | Base design with the standard ALU |
 | `part2` | `Lab6_problem2.bdf` | ALU replaced by `alu_core2`, with nine custom operations |
-| `part3` | `Lab6_problem3.bdf` | Part 1 ALU, plus an extra display showing `y` if the current student ID digit has odd parity (an odd number of 1 bits) and `n` if even |
+| `part3` | `Lab6_problem3.bdf` | Part 1 ALU, plus an extra display showing `y` if the current ID digit has odd parity (an odd number of 1 bits) and `n` if even |
 
 ### ALU operations
 
@@ -74,7 +74,7 @@ Results are 8 bits, so the carry out of an addition is dropped. When A < B, A - 
 - Altera DE2 board, Cyclone II `EP2C35F672C6`
 - Quartus II 13.0 SP1. This is the last Quartus version that supports Cyclone II.
 
-Each part used 169 to 175 logic elements in the original lab builds, under 1% of the FPGA.
+Each part used 169 to 175 logic elements in the original builds, under 1% of the FPGA.
 
 ### Controls and displays
 
@@ -90,7 +90,7 @@ Each part used 169 to 175 logic elements in the original lab builds, under 1% of
 | HEX1, HEX0 | `R_last_four`, `R_first_four` | Result, high and low digits |
 | HEX2 | `sign` | Minus sign |
 | HEX4 | `state` | Current state |
-| HEX5 | `student_id` | Current student ID digit |
+| HEX5 | `student_id` | Current ID digit |
 | HEX6 | `odd/even` | `y` or `n` (part 3 only) |
 
 The push buttons are active low: releasing KEY0 gives the rising edge that advances the FSM.
@@ -107,6 +107,6 @@ To simulate, open one of the `.vwf` waveform files in Quartus and run a function
 
 ## Notes
 
-The student ID in `fsm9.vhd` is a placeholder, `123456789`. To use another one, change the nine `student_id` values, and in part 3 the matching `odd_even_display` values.
+The ID in `fsm9.vhd` is a placeholder, `123456789`. To use another one, change the nine `student_id` values, and in part 3 the matching `odd_even_display` values.
 
 `latch.vhd`, `sseg.vhd`, `part2/alu_core1.*`, `part2/Lab6_problem1.bdf` and `part3/Lab6_problem1.bdf` are left over from earlier versions and aren't used by the final designs.
